@@ -1,0 +1,264 @@
+% =====================================================================
+%  Preámbulo — Notas de trabajo
+%  «Divisores de Liouville y sus Homologías»
+%  (Proyecto de Tesis - Luis Zegarra)
+%
+%  Uso:  en el archivo principal escribir
+%           \input{preambulo_notas}
+%           \begin{document}
+%           \maketitle
+%           \entrada{2026-12-01}{Título de lo que hice hoy}
+%           ...
+%  (este archivo ya contiene \documentclass)
+% =====================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------
+%  Idioma y tipografía
+% ---------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,
+            es-nodecimaldot,   % el punto decimal no se toca
+            es-noshorthands,   % evita conflictos con tikz-cd y otros
+            es-tabla           % «Tabla» en vez de «Cuadro»
+           ]{babel}
+\unaccentedoperators   % \lim, \max, ... sin tilde
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ---------------------------------------------------------------------
+%  Página aireada
+% ---------------------------------------------------------------------
+\usepackage[margin=3cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.2}
+\usepackage[skip=0.8\baselineskip plus 2pt]{parskip}
+
+% Más aire alrededor de las ecuaciones en display
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{12pt plus 3pt minus 3pt}%
+  \setlength{\belowdisplayskip}{12pt plus 3pt minus 3pt}%
+  \setlength{\abovedisplayshortskip}{8pt plus 3pt}%
+  \setlength{\belowdisplayshortskip}{8pt plus 3pt minus 3pt}%
+}
+\setlength{\jot}{8pt}   % espacio entre líneas de align, gather, ...
+
+% ---------------------------------------------------------------------
+%  Matemáticas
+% ---------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\allowdisplaybreaks
+\usepackage{tikz-cd}
+\usetikzlibrary{babel}
+
+% ---------------------------------------------------------------------
+%  Figuras, listas, colores, enlaces
+% ---------------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{enumitem}
+\setlist{itemsep=0.4em, topsep=0.6em}
+\setlist[enumerate,1]{label=(\roman*)}
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,
+            linkcolor=MidnightBlue,
+            citecolor=OliveGreen,
+            urlcolor=Maroon]{hyperref}
+\usepackage[spanish,nameinlink]{cleveref}
+
+% ---------------------------------------------------------------------
+%  Entradas del cuaderno: una sección por sesión de trabajo
+% ---------------------------------------------------------------------
+%  \entrada{2026-12-01}{Datos lentos en el modelo de C^2}
+%  -> sección numerada con la fecha a la derecha, en gris.
+\newcommand{\entrada}[2]{%
+  \section[#2]{#2\hfill{\normalfont\small\color{Gray}#1}}}
+
+% ---------------------------------------------------------------------
+%  Entornos tipo teorema
+% ---------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{corolario}[teorema]{Corolario}
+\newtheorem{afirmacion}[teorema]{Afirmación}
+\newtheorem{conjetura}[teorema]{Conjetura}
+
+\theoremstyle{definition}
+\newtheorem{definicion}[teorema]{Definición}
+\newtheorem{ejemplo}[teorema]{Ejemplo}
+\newtheorem{ejercicio}[teorema]{Ejercicio}
+\newtheorem{construccion}[teorema]{Construcción}
+
+\theoremstyle{remark}
+\newtheorem{observacion}[teorema]{Observación}
+\newtheorem*{notacion}{Notación}
+
+% Entornos propios del cuaderno de investigación
+\newtheoremstyle{lectura}%
+  {0.6\baselineskip}{0.6\baselineskip}% espacio arriba / abajo
+  {\normalfont}{}%
+  {\color{MidnightBlue}\bfseries}{.}{0.5em}{}
+\theoremstyle{lectura}
+\newtheorem*{intuicion}{Intuición}
+\newtheorem*{idea}{Idea}
+
+\newtheoremstyle{pregunta}%
+  {0.6\baselineskip}{0.6\baselineskip}%
+  {\normalfont}{}%
+  {\color{BrickRed}\bfseries}{.}{0.5em}{}
+\theoremstyle{pregunta}
+\newtheorem{duda}{Duda}
+\newtheorem{problema}{Problema abierto}
+
+\newtheoremstyle{avance}%
+  {0.6\baselineskip}{0.6\baselineskip}%
+  {\normalfont}{}%
+  {\color{OliveGreen}\bfseries}{.}{0.5em}{}
+\theoremstyle{avance}
+\newtheorem*{conclusion}{Conclusión}
+\newtheorem*{siguiente}{Siguiente paso}
+
+% Nombres para \cref
+\crefname{teorema}{teorema}{teoremas}
+\Crefname{teorema}{Teorema}{Teoremas}
+\crefname{proposicion}{proposición}{proposiciones}
+\Crefname{proposicion}{Proposición}{Proposiciones}
+\crefname{lema}{lema}{lemas}
+\Crefname{lema}{Lema}{Lemas}
+\crefname{corolario}{corolario}{corolarios}
+\Crefname{corolario}{Corolario}{Corolarios}
+\crefname{afirmacion}{afirmación}{afirmaciones}
+\Crefname{afirmacion}{Afirmación}{Afirmaciones}
+\crefname{conjetura}{conjetura}{conjeturas}
+\Crefname{conjetura}{Conjetura}{Conjeturas}
+\crefname{definicion}{definición}{definiciones}
+\Crefname{definicion}{Definición}{Definiciones}
+\crefname{ejemplo}{ejemplo}{ejemplos}
+\Crefname{ejemplo}{Ejemplo}{Ejemplos}
+\crefname{ejercicio}{ejercicio}{ejercicios}
+\Crefname{ejercicio}{Ejercicio}{Ejercicios}
+\crefname{construccion}{construcción}{construcciones}
+\Crefname{construccion}{Construcción}{Construcciones}
+\crefname{observacion}{observación}{observaciones}
+\Crefname{observacion}{Observación}{Observaciones}
+\crefname{duda}{duda}{dudas}
+\Crefname{duda}{Duda}{Dudas}
+\crefname{problema}{problema}{problemas}
+\Crefname{problema}{Problema}{Problemas}
+
+% ---------------------------------------------------------------------
+%  Demostraciones: «estrategia» y luego pasos
+% ---------------------------------------------------------------------
+%  \begin{proof}
+%    \begin{estrategia} ... \end{estrategia}
+%    \paso{Título del paso} ...
+%    \paso{Otro paso} ...
+%  \end{proof}
+\newenvironment{estrategia}%
+  {\par\noindent\textit{Estrategia.}\ }%
+  {\par}
+\usepackage{etoolbox}
+\newcounter{paso}
+\AtBeginEnvironment{proof}{\setcounter{paso}{0}}
+\newcommand{\paso}[1]{%
+  \par\medskip\noindent
+  \stepcounter{paso}\textbf{Paso \thepaso\ (#1).}\ }
+
+% ---------------------------------------------------------------------
+%  Marcas de trabajo en curso
+% ---------------------------------------------------------------------
+%  \pendiente{verificar el signo}   -> [Pendiente: verificar el signo] en rojo
+%  \revisar{...}                    -> texto resaltado para releer
+\newcommand{\pendiente}[1]{%
+  {\color{BrickRed}[\textbf{Pendiente:} #1]}}
+\newcommand{\revisar}[1]{{\color{Orange}#1}}
+
+% Referencias a la literatura en el estilo [Clave, Prop. 5.4]
+%  \refart{Wen}{Thm. 2.3}  ->  [Wen, Thm. 2.3]
+\newcommand{\refart}[2]{\textup{[#1,~#2]}}
+
+% ---------------------------------------------------------------------
+%  Notación
+% ---------------------------------------------------------------------
+% Conjuntos
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\CP}{\mathbb{C}P}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\Kk}{\Bbbk}                 % cuerpo de coeficientes
+
+% Geometría simpléctica y de contacto
+\newcommand{\om}{\omega}
+\newcommand{\lam}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dbar}{\overline{\partial}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\std}{\mathrm{std}}
+\newcommand{\FS}{\mathrm{FS}}
+\newcommand{\cyl}{\mathrm{cyl}}
+\newcommand{\Reeb}{R_\alpha}             % campo de Reeb
+\newcommand{\Liou}{Z}                    % campo de Liouville
+\newcommand{\hW}{\widehat{W}}            % completación de W
+\newcommand{\hV}{\widehat{V}}            % completación de V
+\newcommand{\NV}{N_V}                    % fibrado normal a V
+\newcommand{\WV}{(W,V)}                  % el par
+
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\Symp}{Symp}
+\DeclareMathOperator{\Ham}{Ham}
+\DeclareMathOperator{\Diff}{Diff}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Spec}{Spec}        % espectro de Reeb / de acción
+\DeclareMathOperator{\wind}{wind}        % números de enrollamiento (Wendl)
+\DeclareMathOperator{\cov}{cov}          % multiplicidad de cubrimiento
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator*{\colim}{colim}
+\newcommand{\muCZ}{\mu_{\mathrm{CZ}}}
+\newcommand{\RS}{\mathrm{RS}}
+
+% Homologías de Floer
+\newcommand{\SH}{SH}                     % cohomología simpléctica
+\newcommand{\SC}{SC}                     % complejo de cocadenas
+\newcommand{\HF}{HF}
+\newcommand{\CF}{CF}
+\newcommand{\SHp}{SH_{+}}                % parte positiva
+\newcommand{\SHWV}{\SH^*\WV}             % SH del par
+\newcommand{\tvar}{t}                    % variable formal: intersección con V
+\newcommand{\Lam}{\Lambda}               % anillo de coeficientes en \tvar
+\newcommand{\Act}{\mathcal{A}}           % funcional de acción
+\newcommand{\slope}{\tau}                % pendiente del hamiltoniano
+\newcommand{\inter}[2]{#1\cdot #2}       % número de intersección u·V
+
+% Letras caligráficas
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cP}{\mathcal{P}}            % órbitas periódicas
+\newcommand{\cC}{\mathcal{C}}            % cámaras
+
+% Utilidades
+\newcommand{\sm}{\setminus}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+% ---------------------------------------------------------------------
+%  Datos del documento
+% ---------------------------------------------------------------------
+\title{Notas de trabajo:\\[0.3em]
+       \large \emph{Cohomología simpléctica de pares de Liouville $(W,V)$}}
+\author{Luis Zegarra \\ Sorbonne Université}
+\date{\today}
